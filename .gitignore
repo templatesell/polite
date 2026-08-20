@@ -1,0 +1,5 @@
+# Local QA artifacts - never ship these
+.DS_Store
+Thumbs.db
+*.log
+node_modules/
