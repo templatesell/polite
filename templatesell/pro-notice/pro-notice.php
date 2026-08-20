@@ -62,7 +62,9 @@ class Polite_Theme_Notice {
 
 		global $current_user;
 		$this->current_user_data = $current_user;
-		$this->active_theme      = wp_get_theme();
+		// Always a string: the other branch already assigned a name, so leaving a
+		// WP_Theme object here made the property's type depend on the site setup.
+		$this->active_theme      = wp_get_theme()->get( 'Name' );
 
 		// In case user is using child theme, we need to show `Upgrade To Pro` notice too.
 		if ( is_child_theme() ) {
@@ -128,8 +130,16 @@ class Polite_Theme_Notice {
 						'Howdy, %1$s! You\'ve been using %2$s theme for a while now, and we hope you\'re happy with it. If you need more options and access to the premium features, you can %3$s. Also, you can use the coupon code %4$s to get 20 percent discount while making the purchase. Enjoy!', 'polite'
 					),
 					'<strong>' . esc_html( $this->current_user_data->display_name ) . '</strong>',
-					$this->active_theme,
-					$pro_link,
+					esc_html( $this->active_theme ),
+					wp_kses(
+						$pro_link,
+						array(
+							'a' => array(
+								'href'   => array(),
+								'target' => array(),
+							),
+						)
+					),
 					'<code>TSCare20</code>'
 				);
 				?>
