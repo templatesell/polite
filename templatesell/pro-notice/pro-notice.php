@@ -15,9 +15,9 @@ defined( 'ABSPATH' ) || exit;
 class Polite_Theme_Notice {
 
 	/**
-	 * Currently active theme in the site.
+	 * Name of the currently active theme, or of its parent for a child theme.
 	 *
-	 * @var \WP_Theme
+	 * @var string
 	 */
 	protected $active_theme;
 
@@ -88,7 +88,7 @@ class Polite_Theme_Notice {
 	 */
 	public function enqueue_scripts() {
 
-		wp_enqueue_style( 'polite-notice', get_template_directory_uri() . '/templatesell/pro-notice/notice.css', array(), '4.5.0' );
+		wp_enqueue_style( 'polite-notice', get_template_directory_uri() . '/templatesell/pro-notice/notice.css', array(), POLITE_VERSION );
 	}
 
 	/**
@@ -125,9 +125,10 @@ class Polite_Theme_Notice {
 				$pro_link = '<a target="_blank" href=" ' . esc_url( $theme_lists[ $current_theme ] ) . ' ">' . esc_html__( 'upgrade to pro', 'polite' ) . '</a>';
 
 				printf(
+					/* translators: 1: current user display name, 2: active theme name, 3: link to the pro theme, 4: coupon code. */
 					esc_html__(
-						/* Translators: %1$s current user display name., %2$s Currently activated theme., %3$s Pro theme link., %4$s Coupon code. */
-						'Howdy, %1$s! You\'ve been using %2$s theme for a while now, and we hope you\'re happy with it. If you need more options and access to the premium features, you can %3$s. Also, you can use the coupon code %4$s to get 20 percent discount while making the purchase. Enjoy!', 'polite'
+						'Howdy, %1$s! You\'ve been using %2$s theme for a while now, and we hope you\'re happy with it. If you need more options and access to the premium features, you can %3$s. Also, you can use the coupon code %4$s to get 20 percent discount while making the purchase. Enjoy!',
+						'polite'
 					),
 					'<strong>' . esc_html( $this->current_user_data->display_name ) . '</strong>',
 					esc_html( $this->active_theme ),
@@ -152,7 +153,7 @@ class Polite_Theme_Notice {
 					<span><?php esc_html_e( 'Upgrade To Pro', 'polite' ); ?></span>
 				</a>
 
-				<a href="?polite_nag_pro_theme_notice_partial_ignore=1" class="btn button-secondary">
+				<a href="<?php echo esc_url( self::dismiss_url( 'polite_nag_pro_theme_notice_partial_ignore' ) ); ?>" class="btn button-secondary">
 					<span class="dashicons dashicons-calendar-alt"></span>
 					<span><?php esc_html_e( 'Maybe later', 'polite' ); ?></span>
 				</a>
@@ -164,10 +165,48 @@ class Polite_Theme_Notice {
 				</a>
 			</div>
 
-			<a class="notice-dismiss" href="?polite_nag_pro_theme_notice_ignore=1"></a>
+			<a class="notice-dismiss" href="<?php echo esc_url( self::dismiss_url( 'polite_nag_pro_theme_notice_ignore' ) ); ?>"></a>
 		</div>
 
 		<?php
+	}
+
+	/**
+	 * Build a nonce protected dismissal URL.
+	 *
+	 * @param string $action Query argument, also used as the nonce action.
+	 * @return string
+	 */
+	public static function dismiss_url( $action ) {
+
+		return wp_nonce_url(
+			add_query_arg( $action, '1' ),
+			$action,
+			'polite_pro_notice_nonce'
+		);
+	}
+
+	/**
+	 * Decide whether a dismissal request is genuine.
+	 *
+	 * These handlers write user meta straight from a GET parameter, so without a
+	 * nonce any page could dismiss the notice on a logged-in admin's behalf.
+	 *
+	 * @param string $action Query argument, also used as the nonce action.
+	 * @return bool
+	 */
+	private function is_valid_dismissal( $action ) {
+
+		if ( ! isset( $_GET[ $action ] ) || '1' !== $_GET[ $action ] ) {
+			return false;
+		}
+
+		if ( ! is_user_logged_in() || ! current_user_can( 'edit_theme_options' ) ) {
+			return false;
+		}
+
+		return isset( $_GET['polite_pro_notice_nonce'] )
+			&& wp_verify_nonce( sanitize_key( wp_unslash( $_GET['polite_pro_notice_nonce'] ) ), $action );
 	}
 
 	/**
@@ -175,10 +214,8 @@ class Polite_Theme_Notice {
 	 */
 	public function pro_theme_notice_partial_ignore() {
 
-		$user_id = $this->current_user_data->ID;
-
-		if ( isset( $_GET['polite_nag_pro_theme_notice_partial_ignore'] ) && '1' == $_GET['polite_nag_pro_theme_notice_partial_ignore'] ) {
-			update_user_meta( $user_id, 'polite_nag_pro_theme_notice_partial_ignore', time() );
+		if ( $this->is_valid_dismissal( 'polite_nag_pro_theme_notice_partial_ignore' ) ) {
+			update_user_meta( $this->current_user_data->ID, 'polite_nag_pro_theme_notice_partial_ignore', time() );
 		}
 
 	}
@@ -188,10 +225,8 @@ class Polite_Theme_Notice {
 	 */
 	public function pro_theme_notice_ignore() {
 
-		$user_id = $this->current_user_data->ID;
-
-		if ( isset( $_GET['polite_nag_pro_theme_notice_ignore'] ) && '1' == $_GET['polite_nag_pro_theme_notice_ignore'] ) {
-			update_user_meta( $user_id, 'polite_nag_pro_theme_notice_ignore', time() );
+		if ( $this->is_valid_dismissal( 'polite_nag_pro_theme_notice_ignore' ) ) {
+			update_user_meta( $this->current_user_data->ID, 'polite_nag_pro_theme_notice_ignore', time() );
 		}
 
 	}
