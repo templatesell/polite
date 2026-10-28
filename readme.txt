@@ -33,24 +33,25 @@ Polite includes support for Infinite Scroll in Jetpack.
 
 == Changelog ==
 = 1.4.1 - August 24 2026 =
-* Fixed - The <section class="main-header"> in the header was closed with </setion>, a typo missing the c. An HTML parser reported an unexpected end tag and left the section open on every page the theme rendered. Found while working on the Parity child theme, which inherits this header and so could not fix it from its own files.
+* Fixed: header section closed with a misspelled tag.
 
 = 1.4.0 - August 20 2026 =
-* Fixed - Fatal error on pages with non-ASCII permalinks. Percent-encoded characters in a URL were read as sprintf() format specifiers, which threw an uncaught ArgumentCountError on PHP 8 and returned a 500 for the whole page.
-* Fixed - Post tags never rendered on single posts; the printf() call had no placeholder so the tag list was discarded.
-* Fixed - Slider never received its configuration; the data-slick attribute was always empty.
-* Fixed - Numeric pagination emitted an opening div instead of a closing one, leaving the wrapper unclosed.
-* Fixed - Blockquotes referenced Playfair Display, which was never loaded, so they fell back to a generic serif.
-* Fixed - Widget script registered `true` in the version argument, so it was never set to load in the footer.
-* Security - Added nonce and capability checks to the Upgrade To Pro notice dismissal, which previously wrote user meta from a bare GET parameter.
-* Security - Escaped all remaining theme output.
-* Changed - Google Fonts are now bundled with the theme instead of being requested from fonts.googleapis.com, so no visitor data is sent to a third party.
-* Added - Recommended plugins notice for the free Template Sell plugins. Nothing is bundled or installed automatically.
-* Added - align-wide and custom-background support. custom-background had been advertised in the theme tags without ever being registered.
-* Added - Real block editor styles; css/editor-styles.css had been an empty file.
-* Added - languages/polite.pot so the theme can be translated.
-* Changed - Requires PHP raised to 7.4 and Requires at least set to 6.0.
+* Fixed: fatal error on pages with non-ASCII permalinks (PHP 8).
+* Fixed: post tags missing on single posts.
+* Fixed: slider never received its settings.
+* Fixed: numeric pagination left its wrapper unclosed.
+* Fixed: blockquote font was never loaded.
+* Fixed: widget script was not loaded in the footer.
+* Security: added nonce and capability checks to the Upgrade To Pro notice dismissal.
+* Security: escaped remaining theme output.
+* Changed: Google Fonts are now bundled with the theme.
+* Changed: Requires PHP 7.4, Requires at least 6.0.
+* Added: recommended plugins notice.
+* Added: align-wide and custom-background support.
+* Added: block editor styles.
+* Added: languages/polite.pot
 * Tested with WP 7.1
+
 = 1.3.5 - May 01 2025 =
 * Tested with WP 6.8
 * Changed copyright date

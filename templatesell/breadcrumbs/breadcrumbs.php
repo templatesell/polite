@@ -292,12 +292,7 @@ class Polite_Breadcrumb_Trail {
         if ( false === $this->args['echo'] )
             return $breadcrumb;
 
-        /*
-         * Every part of $breadcrumb is escaped where it is built above
-         * (esc_url, esc_attr, tag_escape, absint). It is not run through
-         * wp_kses_post() here because that would strip the <meta itemprop>
-         * elements the schema.org BreadcrumbList markup depends on.
-         */
+        // Escaped where it is built; kses would strip the schema.org meta tags.
         echo $breadcrumb; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
     }
 

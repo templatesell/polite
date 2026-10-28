@@ -356,8 +356,6 @@ endif;
 add_action('admin_enqueue_scripts', 'polite_widgets_backend_enqueue');
 function polite_widgets_backend_enqueue()
 {
-    // The 4th argument is $ver, not $in_footer - `true` was landing in the
-    // version slot and the footer flag was never set at all.
     wp_register_script('polite-custom-widgets', get_template_directory_uri() . '/assets/js/widgets.js', array('jquery'), POLITE_VERSION, true);
     
     wp_enqueue_media();

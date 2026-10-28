@@ -15,8 +15,6 @@ $slick_args = array(
     'dots'              => false,
     'arrows'            => false,
 );
-// $slick_args was assembled but never encoded, so the slider markup always
-// carried an empty data-slick attribute and Slick fell back to its defaults.
 $slick_args_encoded = wp_json_encode( $slick_args );
 $args = array(
  'posts_per_page' => 3,

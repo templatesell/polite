@@ -8,10 +8,7 @@
  */
 
 /**
- * Theme version, read from style.css so there is only one place to bump it.
- *
- * Used to version every enqueued asset, which gives each release a clean
- * cache bust instead of the hand-written numbers the theme used before.
+ * Theme version, used for asset cache busting.
  */
 if ( ! defined( 'POLITE_VERSION' ) ) {
 	define( 'POLITE_VERSION', wp_get_theme( 'polite' )->get( 'Version' ) );
@@ -99,13 +96,7 @@ if ( ! function_exists( 'polite_setup' ) ) :
 		// Let group, cover and image blocks break out of the content column.
 		add_theme_support( 'align-wide' );
 
-		/*
-		 * Background colour and image control.
-		 *
-		 * The theme has always advertised the custom-background tag in style.css
-		 * but never registered the support, so the Customizer section it promises
-		 * was missing.
-		 */
+		// Custom background support.
 		add_theme_support(
 			'custom-background',
 			apply_filters(
@@ -117,10 +108,7 @@ if ( ! function_exists( 'polite_setup' ) ) :
 			)
 		);
 
-		/*
-		 * Editor styles, so the block editor renders content with the same
-		 * typography as the front end.
-		 */
+		// Editor styles.
 		add_theme_support( 'editor-styles' );
 		add_editor_style( 'css/editor-styles.css' );
 

@@ -6,14 +6,7 @@ function polite_scripts() {
 
 	global $polite_theme_options;
 
-	/*
-	 * Webfonts, served from the theme.
-	 *
-	 * These used to come from fonts.googleapis.com, which sends every visitor's
-	 * IP to a third party before they have consented to anything. The files now
-	 * live in assets/fonts/ and are declared in fonts.css, which keeps their
-	 * unicode-range so browsers still fetch only the subsets a page needs.
-	 */
+	// Locally hosted webfonts.
 	wp_enqueue_style( 'polite-fonts', get_template_directory_uri() . '/assets/fonts/fonts.css', array(), POLITE_VERSION );
 
 	//*Font-Awesome-master*/
@@ -98,7 +91,7 @@ add_action( 'wp_enqueue_scripts', 'polite_scripts' );
 function polite_block_styles() {
     wp_enqueue_style( 'polite-editor-styles', get_theme_file_uri( 'css/editor-styles.css' ), array(), POLITE_VERSION );
 
-    // Same locally hosted webfonts the front end uses, so the editor matches it.
+    // Locally hosted webfonts.
     wp_enqueue_style( 'polite-fonts', get_template_directory_uri() . '/assets/fonts/fonts.css', array(), POLITE_VERSION );
 
     $polite_custom_css = '

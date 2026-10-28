@@ -15,7 +15,7 @@ defined( 'ABSPATH' ) || exit;
 class Polite_Theme_Notice {
 
 	/**
-	 * Name of the currently active theme, or of its parent for a child theme.
+	 * Active theme name, or the parent's name for a child theme.
 	 *
 	 * @var string
 	 */
@@ -62,8 +62,6 @@ class Polite_Theme_Notice {
 
 		global $current_user;
 		$this->current_user_data = $current_user;
-		// Always a string: the other branch already assigned a name, so leaving a
-		// WP_Theme object here made the property's type depend on the site setup.
 		$this->active_theme      = wp_get_theme()->get( 'Name' );
 
 		// In case user is using child theme, we need to show `Upgrade To Pro` notice too.
@@ -172,7 +170,7 @@ class Polite_Theme_Notice {
 	}
 
 	/**
-	 * Build a nonce protected dismissal URL.
+	 * Nonced dismissal URL.
 	 *
 	 * @param string $action Query argument, also used as the nonce action.
 	 * @return string
@@ -187,10 +185,7 @@ class Polite_Theme_Notice {
 	}
 
 	/**
-	 * Decide whether a dismissal request is genuine.
-	 *
-	 * These handlers write user meta straight from a GET parameter, so without a
-	 * nonce any page could dismiss the notice on a logged-in admin's behalf.
+	 * Check the nonce on a dismissal request.
 	 *
 	 * @param string $action Query argument, also used as the nonce action.
 	 * @return bool

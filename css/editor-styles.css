@@ -1,9 +1,5 @@
 /**
- * Block editor styles.
- *
- * Mirrors the front-end typography from style.css so what the editor shows is
- * what the visitor gets. Values here are kept deliberately in step with the
- * `body` and `h1`-`h6` rules in style.css - if those change, change these too.
+ * Block editor styles, kept in step with the body and heading rules in style.css.
  */
 
 .editor-styles-wrapper {
@@ -21,7 +17,7 @@
 	line-height: 1.5;
 }
 
-/* Headings share one family and weight on the front end. */
+/* Headings */
 .editor-styles-wrapper h1,
 .editor-styles-wrapper h2,
 .editor-styles-wrapper h3,
@@ -67,7 +63,7 @@
 	text-decoration: none;
 }
 
-/* Matches the front-end blockquote, including its hanging indent. */
+/* Blockquote */
 .editor-styles-wrapper blockquote,
 .editor-styles-wrapper .wp-block-quote {
 	position: relative;
@@ -84,7 +80,7 @@
 	padding: 0;
 }
 
-/* Keep wide and full alignments legible inside the editor canvas. */
+/* Wide and full alignments */
 .editor-styles-wrapper .wp-block[data-align="wide"],
 .editor-styles-wrapper .wp-block[data-align="full"] {
 	max-width: none;
