@@ -151,6 +151,6 @@ $mobile_menu_type = esc_attr($polite_theme_options['polite_mobile_menu_option'])
 			</nav><!-- #site-navigation -->
 		</div>
 	</div>
-</setion><!-- #masthead -->
+</section><!-- #masthead -->
 </header>
 
